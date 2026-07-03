@@ -72,6 +72,10 @@ A estrutura do projeto separa claramente os recursos visuais da lógica do jogo:
 
 ## 📸 Galeria do Projeto
 
+<img width="1672" height="941" alt="bg_start" src="https://github.com/user-attachments/assets/d0c19d3e-5bfc-42e1-979f-89b01cb86692" />
+<img width="1376" height="768" alt="bg_gamewin" src="https://github.com/user-attachments/assets/21eb285d-b22d-4274-aa96-95495b19844d" />
+<img width="1376" height="768" alt="bg_gameover" src="https://github.com/user-attachments/assets/8a70cc28-9231-43aa-b965-7a6caf1f51fb" />
+<img width="1376" height="768" alt="bg_transicao1" src="https://github.com/user-attachments/assets/da73f0ea-3527-4a18-991a-64ce76f901ea" />
 <img width="1376" height="768" alt="bg_transicao2" src="https://github.com/user-attachments/assets/fcd01208-66b3-4f66-b959-149ad37ec281" />
 
 ---
