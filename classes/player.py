@@ -18,6 +18,10 @@ class Player(Movable):
         self.damage_cooldown = 0
         self.newlife = 0
         self.shoot_timer = 0
+        self.newfollow_timer = 0
+        self.newfollow_amount = 0
+        self.newshot_timer = 0
+        self.newshot_amount = 0
 
     def handle_movement(self):
         self.moving = False
@@ -39,22 +43,30 @@ class Player(Movable):
         if collectable.type == 'STORY':
             if self.life < 5:
                 self.life += 1
-                self.newlife = 60
+                self.newlife = 80
             else:
                 self.follower_count += 50
 
         elif collectable.type == 'SEGUIDOR':
             self.follower_count += 20
+            self.newfollow_timer = 80
+            self.newfollow_amount = 20
             tocar('follower')
 
         elif collectable.type == 'BASE':
             self.shot_count += 3
+            self.newshot_timer = 80
+            self.newshot_amount = 3
 
         elif collectable.type == 'BODY SPLASH':
             self.shot_count += 1
+            self.newshot_timer = 80
+            self.newshot_amount = 1
 
         elif collectable.type == 'PERFUME':
             self.shot_count += 5
+            self.newshot_timer = 80
+            self.newshot_amount = 5
 
     def shoot(self):
         e_pressed = pygame.key.get_pressed()[K_e]
@@ -84,6 +96,10 @@ class Player(Movable):
         self.damage_cooldown = 0
         self.shoot_timer = 0
         self.newlife = 0
+        self.newfollow_timer = 0
+        self.newfollow_amount = 0
+        self.newshot_timer = 0
+        self.newshot_amount = 0
 
     def take_contact_damage(self):
         if self.damage_cooldown == 0:
@@ -107,6 +123,12 @@ class Player(Movable):
             self.damage_cooldown -= 1
         if self.shoot_timer > 0:
             self.shoot_timer -= 1
+        if self.newlife > 0:
+            self.newlife -= 1
+        if self.newfollow_timer > 0:
+            self.newfollow_timer -= 1
+        if self.newshot_timer > 0:
+            self.newshot_timer -= 1
         self.apply_gravity()
         self.check_platform_collision(platforms)
         self.update_animation()

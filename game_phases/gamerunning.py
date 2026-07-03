@@ -11,8 +11,7 @@ from classes.camera import *
 from constants import *
 from level import *
 from game_phases.gamerunning import *
-
-font_hud = pygame.font.SysFont("couriernew", 22, bold=True)
+from hud import desenhar_hud, desenhar_vida_extra, desenhar_seguidor_extra, desenhar_tiro_extra
 
 backgrounds = {
     1 : pygame.transform.smoothscale(pygame.image.load('assets/backgrounds/bg-phase1.png'), (960, 540)),
@@ -46,7 +45,6 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
         surface.blit(enemy.image, camera.apply(enemy))
     for platform in platforms:
         surface.blit(platform.image, camera.apply(platform))
-        pygame.draw.rect(surface, (255, 0, 0), camera.apply(platform), 1)
     if not coletaveis:
         surface.blit(flag.image, camera.apply(flag))
     for shot in shots:
@@ -99,16 +97,9 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
         game_manager.current_phase = 5
         return game_manager, last_phase
     
-    linhas = [
-        f"Vidas: {player.life}",
-        f"Tiros: {player.shot_count}",
-        f"Seguidores: {player.follower_count * 1000:,}",
-    ]
-    for i, linha in enumerate(linhas):
-        y = 12 + i * 24
-        sombra = font_hud.render(linha, True, (0, 0, 0))
-        texto  = font_hud.render(linha, True, (255, 255, 255))
-        surface.blit(sombra, (13, y + 1))   # sombrinha 1px pra legibilidade
-        surface.blit(texto,  (12, y))
+    desenhar_hud(surface, player)
+    desenhar_vida_extra(surface, player, camera)
+    desenhar_seguidor_extra(surface, player, camera)
+    desenhar_tiro_extra(surface, player, camera)
 
     return game_manager, last_phase

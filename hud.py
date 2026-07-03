@@ -1,8 +1,8 @@
 import pygame
 
 pygame.font.init()
-font_hud   = pygame.font.SysFont("couriernew", 7, bold=True)
-font_small = pygame.font.SysFont("couriernew", 6)
+font_hud   = pygame.font.SysFont("couriernew", 18, bold=True)
+font_small = pygame.font.SysFont("couriernew", 15)
 
 #desenhos
 _icones_carregados = False
@@ -14,7 +14,7 @@ def _carregar_icones():
     global _icones_carregados, icone_seg, icone_tiros, icone_vidas
     if _icones_carregados:
         return
-    TAM = (8, 8)
+    TAM = (22, 22)
     icone_seg   = pygame.transform.scale(pygame.image.load('assets/collectables/seguidor.png'), TAM)
     icone_tiros = pygame.transform.scale(pygame.image.load('assets/collectables/perfume-product.png'),    TAM)
     icone_vidas = pygame.transform.scale(pygame.image.load('assets/collectables/story.png'),       TAM)
@@ -30,7 +30,7 @@ def desenhar_hud(surface, player):
     vidas          = player.life
 
     px, py = 4, 4
-    pw, ph = 100, 60
+    pw, ph = 260, 130
 
     #Fundo semitransparente
     painel = pygame.Surface((pw, ph), pygame.SRCALPHA)
@@ -40,39 +40,73 @@ def desenhar_hud(surface, player):
     # bordinha branca + linha rosa
     pygame.draw.rect(surface, (255, 255, 255), (px, py, pw, ph), 1, border_radius=2)
     pygame.draw.line(surface, (255, 20, 147),
-                     (px + 1, py + 3), (px + 1, py + ph - 3), 1)
+                     (px + 1, py + 8), (px + 1, py + ph - 8), 1)
 
     #titulo
     titulo = font_hud.render("WEGLOW", True, (255, 105, 180))
-    surface.blit(titulo, (px + 5, py + 4))
+    surface.blit(titulo, (px + 12, py + 8))
 
     #seguidores
-    surface.blit(icone_seg,  (px + 5,  py + 16))
-    surface.blit(font_hud.render(f"{seguidores}", True, (255, 255, 255)), (px + 15, py + 16))
+    surface.blit(icone_seg,  (px + 12, py + 38))
+    surface.blit(font_hud.render(f"{seguidores:,}", True, (255, 255, 255)), (px + 38, py + 38))
 
     #tiros
-    surface.blit(icone_tiros, (px + 45, py + 16))
-    surface.blit(font_hud.render(f"{tiros}", True, (255, 255, 255)), (px + 55, py + 16))
+    surface.blit(icone_tiros, (px + 12, py + 68))
+    surface.blit(font_hud.render(f"{tiros}", True, (255, 255, 255)), (px + 38, py + 68))
 
     #vidas
-    surface.blit(icone_vidas, (px + 75, py + 16))
-    surface.blit(font_hud.render(f"{vidas}", True, (255, 255, 255)), (px + 85, py + 16))
+    surface.blit(icone_vidas, (px + 140, py + 68))
+    surface.blit(font_hud.render(f"{vidas}", True, (255, 255, 255)), (px + 166, py + 68))
 
     #barra de progresso
-    surface.blit(font_small.render("Meta", True, (255, 255, 255)), (px + 5, py + 44))
-    barra_x, barra_y = px + 5, py + 52
-    barra_w = pw - 10
+    surface.blit(font_small.render("Meta", True, (255, 255, 255)), (px + 12, py + 100))
+    barra_x, barra_y = px + 12, py + 116
+    barra_w = pw - 24
     prog = min(seguidores_raw / meta, 1.0) if meta > 0 else 0
-    pygame.draw.rect(surface, (50, 50, 50),   (barra_x, barra_y, barra_w, 4))
-    pygame.draw.rect(surface, (255, 20, 147), (barra_x, barra_y, int(barra_w * prog), 4))
+    pygame.draw.rect(surface, (50, 50, 50),   (barra_x, barra_y, barra_w, 8))
+    pygame.draw.rect(surface, (255, 20, 147), (barra_x, barra_y, int(barra_w * prog), 8))
+
+def desenhar_seguidor_extra(surface, player, camera):
+    if player.newfollow_timer <= 0:
+        return
+
+    progresso = (80 - player.newfollow_timer) / 80
+    offset = int(progresso * 45)
+    alpha  = int(255 * (player.newfollow_timer / 80))
+
+    x_tela, y_tela, largura, altura = camera.apply(player)
+    cx = x_tela + largura // 2
+    cy = y_tela - offset - 20
+
+    texto = font_hud.render(f"+{player.newfollow_amount * 1000:,}", True, (255, 220, 50))
+    texto.set_alpha(alpha)
+    rect = texto.get_rect(center=(cx, cy))
+    surface.blit(texto, rect)
+
+def desenhar_tiro_extra(surface, player, camera):
+    if player.newshot_timer <= 0:
+        return
+
+    progresso = (80 - player.newshot_timer) / 80
+    offset = int(progresso * 45)
+    alpha  = int(255 * (player.newshot_timer / 80))
+
+    x_tela, y_tela, largura, altura = camera.apply(player)
+    cx = x_tela + largura // 2
+    cy = y_tela - offset - 40
+
+    texto = font_hud.render(f"+{player.newshot_amount} tiro(s)", True, (100, 200, 255))
+    texto.set_alpha(alpha)
+    rect = texto.get_rect(center=(cx, cy))
+    surface.blit(texto, rect)
 
 def desenhar_vida_extra(surface, player, camera):
     if player.newlife <= 0:
         return
 
-    progresso = (60 - player.newlife) / 60
+    progresso = (80 - player.newlife) / 80
     offset = int(progresso * 45)
-    alpha  = int(255 * (player.newlife / 60))
+    alpha  = int(255 * (player.newlife / 80))
 
     x_tela, y_tela, largura, altura = camera.apply(player)
     cx = x_tela + largura // 2
