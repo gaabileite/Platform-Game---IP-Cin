@@ -45,7 +45,8 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
         surface.blit(enemy.image, camera.apply(enemy))
     for platform in platforms:
         surface.blit(platform.image, camera.apply(platform))
-    if not coletaveis:
+    flag_visivel = not coletaveis or (game_manager.current_phase == 3 and player.follower_count >= 1000)
+    if flag_visivel:
         surface.blit(flag.image, camera.apply(flag))
     for shot in shots:
         surface.blit(shot.image, camera.apply(shot))
@@ -85,11 +86,13 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
             shots.remove(shot)
 
     # --- bandeira / progresso de fase ---
-    if player.check_collision(flag) and not coletaveis and game_manager.current_phase in [1, 2]:
+    flag_ativo = not coletaveis or (game_manager.current_phase == 3 and player.follower_count >= 1000)
+
+    if player.check_collision(flag) and flag_ativo and game_manager.current_phase in [1, 2]:
         game_manager.current_phase = 4
         return game_manager, last_phase
 
-    elif player.check_collision(flag) and not coletaveis:
+    elif player.check_collision(flag) and flag_ativo:
         game_manager.check_progress(player)
 
     # --- morte por queda ou por zona de morte ---

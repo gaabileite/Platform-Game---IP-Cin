@@ -35,12 +35,12 @@ ENEMY_PATTERNS = {
     0: [],
     1: [
         (450, 120, 'FELCA'),
-        (360, 150, 'ANA CASTELA'),
+        (750, 150, 'ANA CASTELA'),
         (960, 60,  'ANA CASTELA'),
     ],
     2: [
         (750, 90,  'FELCA'),
-        (555, 300, 'ANA CASTELA'),
+        (800, 300, 'ANA CASTELA'),
         (960, 60,  'ANA CASTELA'),
     ],
     3: [
