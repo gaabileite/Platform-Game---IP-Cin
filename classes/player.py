@@ -52,13 +52,13 @@ class Player(Movable):
             tocar('follower')
 
         elif self.check_collision(collectable) and collectable.type == 'BASE':
-            self.shot_count -= 1
+            self.shot_count += 3
 
         elif self.check_collision(collectable) and collectable.type == 'BODY SPLASH':
             self.shot_count += 1
 
         elif self.check_collision(collectable) and collectable.type == 'PERFUME':
-            self.shot_count += 3
+            self.shot_count += 5
 
     def shoot(self):
         e_pressed = pygame.key.get_pressed()[K_e]

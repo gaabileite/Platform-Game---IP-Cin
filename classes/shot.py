@@ -8,7 +8,10 @@ class Shot(Movable):
         self.direction = direction
     
     def move_bullet(self):
-        self.move(self.direction)
+        if self.direction == 'right':
+            self.x += self.speed
+        elif self.direction == 'left':
+            self.x -= self.speed
 
     def update(self):
         self.move_bullet()

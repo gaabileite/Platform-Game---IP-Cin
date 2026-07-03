@@ -11,7 +11,7 @@ player_life = 3
 player_speed = 6
 player_boost = 21
 
-enemy_life = 2
+enemy_life = 1
 enemy_speed = 3
 enemy_boost = 3
 persuit_range = 200

@@ -58,7 +58,7 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
     enemy_dead = []
     shots_used = []
     for enemy in enemies:
-        if player.check_collision(enemy):
+        if player.check_collision(enemy) and enemy.type == 'ANA CASTELA':
             player.take_contact_damage()
 
         for shot in shots:
