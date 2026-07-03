@@ -37,7 +37,7 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
     # --- mover os tiros e remover os que saíram da tela ---
     for shot in shots[:]:
         shot.move_bullet()
-        if shot.x < 0 or shot.x > internal_width or shot.y < 0 or shot.y > internal_height:
+        if shot.x < 0 or shot.x > camera.level_width or shot.y < 0 or shot.y > internal_height:
             shots.remove(shot)
 
     surface.blit(backgrounds[game_manager.current_phase], (0,0))
@@ -92,7 +92,7 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
         return game_manager, last_phase
 
     elif player.check_collision(flag):
-        game_manager.check_progress()
+        game_manager.check_progress(player)
 
     # --- morte por queda ou por zona de morte ---
     if player.check_collision(death) or player.y > internal_height:

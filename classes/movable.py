@@ -43,6 +43,9 @@ class Movable(GameObject):
 
         elif direction == 'up':
             self.y -= self.speed
+
+        elif direction == 'down':
+            self.y += self.speed
         
         elif direction == 'jump' and self.on_ground:
             self.vy = -self.boost
