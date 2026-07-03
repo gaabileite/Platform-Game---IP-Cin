@@ -36,29 +36,24 @@ class Player(Movable):
             self.move('jump')
 
     def add_collectable(self, collectable):
-        if self.check_collision(collectable) and collectable.type == 'STORY':
-            self.story_count += 1
+        if collectable.type == 'STORY':
+            if self.life < 5:
+                self.life += 1
+                self.newlife = 60
+            else:
+                self.follower_count += 50
 
-            if self.story_count == 3:
-                if self.life < 5:
-                    self.life += 1
-                    self.story_count = 0
-                    self.newlife = 60
-                else:
-                    self.follower_count += 50
-                    self.story_count = 0
-
-        elif self.check_collision(collectable) and collectable.type == 'SEGUIDOR':
+        elif collectable.type == 'SEGUIDOR':
             self.follower_count += 20
             tocar('follower')
 
-        elif self.check_collision(collectable) and collectable.type == 'BASE':
+        elif collectable.type == 'BASE':
             self.shot_count += 3
 
-        elif self.check_collision(collectable) and collectable.type == 'BODY SPLASH':
+        elif collectable.type == 'BODY SPLASH':
             self.shot_count += 1
 
-        elif self.check_collision(collectable) and collectable.type == 'PERFUME':
+        elif collectable.type == 'PERFUME':
             self.shot_count += 5
 
     def shoot(self):

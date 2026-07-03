@@ -47,7 +47,8 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
     for platform in platforms:
         surface.blit(platform.image, camera.apply(platform))
         pygame.draw.rect(surface, (255, 0, 0), camera.apply(platform), 1)
-    surface.blit(flag.image, camera.apply(flag))
+    if not coletaveis:
+        surface.blit(flag.image, camera.apply(flag))
     for shot in shots:
         surface.blit(shot.image, camera.apply(shot))
     for coletavel in coletaveis:

@@ -23,10 +23,11 @@ def _carregar_icones():
 def desenhar_hud(surface, player):
     _carregar_icones()  #carrega só na primeira vez que o HUD for chamado
 
-    seguidores = getattr(player, 'follower_count', 0)
-    meta       = getattr(player, 'phase_goal', 200)
-    tiros      = getattr(player, 'attack_bar', 0)
-    vidas      = getattr(player, 'life', 0)
+    seguidores_raw = player.follower_count
+    seguidores     = seguidores_raw * 1000
+    meta           = 1000
+    tiros          = player.shot_count
+    vidas          = player.life
 
     px, py = 4, 4
     pw, ph = 100, 60
@@ -61,17 +62,17 @@ def desenhar_hud(surface, player):
     surface.blit(font_small.render("Meta", True, (255, 255, 255)), (px + 5, py + 44))
     barra_x, barra_y = px + 5, py + 52
     barra_w = pw - 10
-    prog = min(seguidores / meta, 1.0) if meta > 0 else 0
+    prog = min(seguidores_raw / meta, 1.0) if meta > 0 else 0
     pygame.draw.rect(surface, (50, 50, 50),   (barra_x, barra_y, barra_w, 4))
     pygame.draw.rect(surface, (255, 20, 147), (barra_x, barra_y, int(barra_w * prog), 4))
 
 def desenhar_vida_extra(surface, player, camera):
-    if player.life_up_timer <= 0:
+    if player.newlife <= 0:
         return
 
-    progresso = (60 - player.life_up_timer) / 60
+    progresso = (60 - player.newlife) / 60
     offset = int(progresso * 45)
-    alpha  = int(255 * (player.life_up_timer / 60))
+    alpha  = int(255 * (player.newlife / 60))
 
     x_tela, y_tela, largura, altura = camera.apply(player)
     cx = x_tela + largura // 2
