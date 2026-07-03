@@ -87,11 +87,11 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
             shots.remove(shot)
 
     # --- bandeira / progresso de fase ---
-    if player.check_collision(flag) and game_manager.current_phase in [1, 2]:
+    if player.check_collision(flag) and not coletaveis and game_manager.current_phase in [1, 2]:
         game_manager.current_phase = 4
         return game_manager, last_phase
 
-    elif player.check_collision(flag):
+    elif player.check_collision(flag) and not coletaveis:
         game_manager.check_progress(player)
 
     # --- morte por queda ou por zona de morte ---
