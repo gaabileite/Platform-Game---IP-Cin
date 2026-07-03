@@ -82,11 +82,13 @@ class Player(Movable):
         self.on_ground = True
         self.life = player_life
         self.follower_count = 0
-        self.shot_count = 0
+        self.shot_count = 2
         self.story_count = 0
         self.facing = 'right'
         self.just_shot = False
         self.damage_cooldown = 0
+        self.shoot_timer = 0
+        self.newlife = 0
 
     def take_contact_damage(self):
         if self.damage_cooldown == 0:
