@@ -102,7 +102,7 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
     linhas = [
         f"Vidas: {player.life}",
         f"Tiros: {player.shot_count}",
-        f"Seguidores: {player.follower_count}",
+        f"Seguidores: {player.follower_count * 1000:,}",
     ]
     for i, linha in enumerate(linhas):
         y = 12 + i * 24

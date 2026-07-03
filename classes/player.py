@@ -46,9 +46,10 @@ class Player(Movable):
                     self.newlife = 60
                 else:
                     self.follower_count += 50
+                    self.story_count = 0
 
         elif self.check_collision(collectable) and collectable.type == 'SEGUIDOR':
-            self.follower_count += 10
+            self.follower_count += 20
             tocar('follower')
 
         elif self.check_collision(collectable) and collectable.type == 'BASE':
