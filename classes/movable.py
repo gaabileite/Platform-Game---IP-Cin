@@ -19,9 +19,8 @@ class Movable(GameObject):
         self.on_ground = True
 
     def apply_gravity(self):
-        if not self.on_ground:
-            self.vy += gravity
-            self.y += self.vy
+        self.vy += gravity
+        self.y += self.vy
 
     def check_platform_collision(self, platforms):
         self.on_ground = False

@@ -20,20 +20,20 @@ def load_frames(paths, size=(40, 60)):
 
 ANIMATIONS_V = {
     'idle': {
-        'right': load_frames(["assets/virginia/idle/virginia R.png"], (66, 102)),
-        'left':  load_frames(["assets/virginia/idle/virginia L.png"], (66, 102)),
+        'right': load_frames(["assets/virginia/idle/virginia R.png"], (50,110)),
+        'left':  load_frames(["assets/virginia/idle/virginia L.png"], (50,110)),
     },
     'run': {
-        'right': load_frames(["assets/virginia/run/run_direita#3.png"], (66, 102)),
-        'left':  load_frames(["assets/virginia/run/run_esquerda#3.png"], (66, 102)),
+        'right': load_frames(["assets/virginia/run/run_direita#3.png"], (50,110)),
+        'left':  load_frames(["assets/virginia/run/run_esquerda#3.png"], (50,110)),
     },
     'jump': {
-        'right': load_frames(["assets/virginia/jump/jumpR-frame3.png"], (66, 102)),
-        'left':  load_frames(["assets/virginia/jump/jumpL-frame3.png"], (66, 102)),
+        'right': load_frames(["assets/virginia/jump/jumpR-frame3.png"], (50,110)),
+        'left':  load_frames(["assets/virginia/jump/jumpL-frame3.png"], (50,110)),
     },
     'shoot': {
-        'right': load_frames(["assets/virginia/shooting/shotR-frame3.png"], (66, 102)),
-        'left':  load_frames(["assets/virginia/shooting/shotL-frame3.png"], (66, 102)),
+        'right': load_frames(["assets/virginia/shooting/shotR-frame3.png"], (50,110)),
+        'left':  load_frames(["assets/virginia/shooting/shotL-frame3.png"], (50,110)),
     }
 }
 
