@@ -72,7 +72,7 @@ A estrutura do projeto separa claramente os recursos visuais da lógica do jogo:
 
 ## 📸 Galeria do Projeto
 
-*a preencher*
+<img width="1376" height="768" alt="bg_transicao2" src="https://github.com/user-attachments/assets/fcd01208-66b3-4f66-b959-149ad37ec281" />
 
 ---
 
