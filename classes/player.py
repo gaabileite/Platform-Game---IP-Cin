@@ -73,9 +73,6 @@ class Player(Movable):
         tocar('shot')
         self.shoot_timer = 12
 
-        if pygame.key.get_pressed()[K_w]:
-            return Shot(self.x + self.width // 2, self.y + self.height // 2, 'up', ANIMATIONS_T[0][0], ANIMATIONS_T)
-
         return Shot(self.x + self.width // 2, self.y + self.height // 2, self.facing, ANIMATIONS_T[0][0], ANIMATIONS_T)
     
     def reset(self):
