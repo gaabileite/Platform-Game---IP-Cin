@@ -10,7 +10,6 @@ from classes.collectable import *
 from classes.camera import *
 from constants import *
 from level import *
-from game_phases.gamerunning import *
 from hud import desenhar_hud, desenhar_vida_extra, desenhar_seguidor_extra, desenhar_tiro_extra
 
 backgrounds = {
@@ -23,6 +22,7 @@ def game_running(player, enemies, death, platforms, shots, camera, surface, game
     last_phase = game_manager.current_phase
 
     player.handle_movement()
+    player.x = max(0, min(player.x, camera.level_width - player.width))
     shot = player.shoot()
     if shot:
         shots.append(shot)

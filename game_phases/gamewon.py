@@ -11,7 +11,6 @@ from classes.collectable import *
 from classes.camera import *
 from constants import *
 from level import *
-from game_phases.gamerunning import *
 
 pygame.init()
 
