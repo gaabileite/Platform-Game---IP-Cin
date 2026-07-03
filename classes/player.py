@@ -8,7 +8,7 @@ from sounds import tocar
 
 class Player(Movable):
     def __init__(self, x, y, animations):
-        super().__init__(x, y, animations['idle']['right'][0], player_life, player_speed, player_boost, 66, 102, animations)
+        super().__init__(x, y, animations['idle']['right'][0], player_life, player_speed, player_boost, 50, 110, animations)
 
         self.follower_count = 0
         self.shot_count = 2
