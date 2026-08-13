@@ -15,7 +15,7 @@
 
 ## 🕹️ Sobre o Jogo
 
-Desenvolvido em Python com a biblioteca Pygame, este é um jogo de plataforma 2D com mecânicas de coleta, combate e apostas, inspirado no universo da influenciadora Virginia Fonseca.
+Desenvolvido em Python com a biblioteca Pygame, este é um jogo de plataforma 2D com mecânicas de coletas e combates, inspirado no universo da influenciadora Virginia Fonseca.
 
 ---
 
